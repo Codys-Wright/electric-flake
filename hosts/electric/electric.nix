@@ -2,12 +2,11 @@
   fleet,
   __findFile,
   ...
-}:
-{
+}: {
   den.hosts.x86_64-linux = {
     electric = {
       description = "Carter's desktop system";
-      users.carter = { };
+      users.carter = {};
       aspect = "electric";
     };
   };
@@ -17,20 +16,20 @@
       <fleet/fonts>
 
       # Desktop — pick one: "niri", "gnome", or "kde"
-      (fleet.desktop { default = "gnome"; })
-      (fleet.grub { uefi = true; })
+      (fleet.desktop {default = "gnome";})
+      (fleet.grub {uefi = true;})
 
       # Hardware
-      (fleet.hardware { })
+      (fleet.hardware {})
 
       # Apps
       <fleet/apps>
 
       # Coding
       (fleet.coding {
-        editors = [ "nvf" ];
-        terminals = [ "ghostty" ];
-        shells = [ "fish" ];
+        editor = { default = "nvf"; };
+        terminal = { default = "ghostty"; };
+        shell = { default = "fish"; };
       })
 
       # Disk — update device to match the actual disk
@@ -40,11 +39,9 @@
       # })
     ];
 
-    nixos =
-      { lib, ... }:
-      {
-        time.timeZone = "America/Los_Angeles";
-        boot.loader.grub.configurationLimit = 15;
-      };
+    nixos = {lib, ...}: {
+      time.timeZone = "America/Los_Angeles";
+      boot.loader.grub.configurationLimit = 15;
+    };
   };
 }

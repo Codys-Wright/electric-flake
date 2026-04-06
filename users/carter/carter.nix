@@ -15,7 +15,6 @@
 
     includes = [
       <den/primary-user>
-      (<den/user-shell> "fish")
     ];
 
     homeManager =
