@@ -1,4 +1,5 @@
 {
+  den,
   fleet,
   __findFile,
   ...
@@ -17,6 +18,7 @@
     provides.to-users.includes = [ <fleet.desktop/home> ];
 
     includes = [
+      den.aspects.hm-backup
       # Desktop — pick one default: "niri", "gnome", or "kde"
       (fleet.desktop { default = "gnome"; })
       (fleet.grub { uefi = true; theme = "minegrub"; })
@@ -69,8 +71,6 @@
       # Enforce declarative passwords from config (don't allow passwd to override)
       users.mutableUsers = false;
 
-      # Move existing files out of the way instead of failing on conflict
-      home-manager.backupFileExtension = "bak";
     };
   };
 }
