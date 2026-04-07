@@ -78,7 +78,7 @@
 
       # Permanent drive mounts
       fileSystems."/mnt/storage" = {
-        device = "/dev/disk/by-label/New\\x20Volume";
+        device = "/dev/disk/by-uuid/DC92EE3E92EE1CB0";
         fsType = "ntfs-3g";
         options = [ "rw" "uid=1000" "gid=100" "nofail" ];
       };
@@ -88,7 +88,7 @@
         options = [ "rw" "uid=1000" "gid=100" "nofail" ];
       };
       fileSystems."/mnt/games" = {
-        device = "/dev/disk/by-label/games";
+        device = "/dev/disk/by-uuid/5ECE9AC5CE9A94BD";
         fsType = "ntfs-3g";
         options = [ "rw" "uid=1000" "gid=100" "nofail" ];
       };
