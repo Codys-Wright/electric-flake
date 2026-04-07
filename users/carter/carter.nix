@@ -15,7 +15,16 @@
 
     includes = [
       <den/primary-user>
+
+      # Coding, apps, gaming, music — included at user level so den
+      # forwards both nixos and homeManager blocks correctly.
+      (fleet.coding {
+        editor = { default = "nvf"; };
+        terminal = { default = "ghostty"; };
+        shell = { default = "nushell"; };
+      })
       <fleet/apps>
+      <fleet/gaming>
       <fleet.music/production>
       (<fleet.user/password> {
         method = "hashed";

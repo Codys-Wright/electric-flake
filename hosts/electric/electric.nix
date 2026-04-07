@@ -34,22 +34,6 @@
       # Fonts
       <fleet/fonts>
 
-      # Coding
-      (fleet.coding {
-        editor = { default = "nvf"; };
-        terminal = { default = "ghostty"; };
-        shell = { default = "nushell"; };
-      })
-
-      # Gaming
-      <fleet/gaming>
-
-      # Apps
-      <fleet/apps>
-
-      # Music production
-      <fleet.music/production>
-
       # System
       <fleet/kernel>
       <fleet.system/avahi>
