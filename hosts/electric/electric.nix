@@ -73,6 +73,26 @@
       # Don't wait 2 minutes for user sessions to stop on shutdown
       systemd.extraConfig = "DefaultTimeoutStopSec=15s";
 
+      # NTFS support
+      boot.supportedFilesystems = [ "ntfs-3g" ];
+
+      # Permanent drive mounts
+      fileSystems."/mnt/storage" = {
+        device = "/dev/disk/by-label/New\\x20Volume";
+        fsType = "ntfs-3g";
+        options = [ "rw" "uid=1000" "gid=100" "nofail" ];
+      };
+      fileSystems."/mnt/windows" = {
+        device = "/dev/disk/by-uuid/E0F87CCFF87CA606";
+        fsType = "ntfs-3g";
+        options = [ "rw" "uid=1000" "gid=100" "nofail" ];
+      };
+      fileSystems."/mnt/games" = {
+        device = "/dev/disk/by-label/games";
+        fsType = "ntfs-3g";
+        options = [ "rw" "uid=1000" "gid=100" "nofail" ];
+      };
+
       # Enforce declarative passwords from config (don't allow passwd to override)
       users.mutableUsers = false;
 
