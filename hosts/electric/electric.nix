@@ -34,7 +34,7 @@
       (fleet.coding {
         editor = { default = "nvf"; };
         terminal = { default = "ghostty"; };
-        shell = { default = "fish"; };
+        shell = { default = "nushell"; };
       })
 
       # Disk — update device to match actual disk
