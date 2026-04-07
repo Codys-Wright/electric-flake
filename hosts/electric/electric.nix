@@ -23,7 +23,7 @@
       (fleet.grub { uefi = true; theme = "minegrub"; })
 
       # Hardware detection
-      (fleet.hardware { })
+      (fleet.hardware { tailscale = true; })
 
       # Deployment
       (fleet.deploy { ip = "192.168.0.61"; })
@@ -37,6 +37,7 @@
       # System
       <fleet/kernel>
       <fleet.system/avahi>
+      <fleet.system/printing>
       # TODO: virtualization has a qemu.package duplication issue with den — fix upstream
       # <fleet.system/virtualization>
 
