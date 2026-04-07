@@ -19,8 +19,10 @@ build-host host:
     nix build .#nixosConfigurations.{{host}}.config.system.build.toplevel
 
 # Install a host using nixos-anywhere
-# Usage: just install electric -i 192.168.0.61
-# Usage: just install electric -i 192.168.0.61 --password word1-word2-word3
+# Auto-reads deployment.ip from the host config. Override with -i <ip>.
+# Usage: just install electric
+# Usage: just install electric -i 10.0.0.5
+# Usage: just install electric --password word1-word2-word3
 install host *args:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -49,16 +51,21 @@ install host *args:
           ;;
         *)
           echo "Unknown option: $1"
-          echo "Usage: just install <hostname> -i <ip> [-p <port>] [--password <password>]"
+          echo "Usage: just install <hostname> [-i <ip>] [-p <port>] [--password <password>]"
           exit 1
           ;;
       esac
     done
 
+    # Auto-detect IP from deployment config if not specified
     if [ -z "$IP" ]; then
-      echo "Error: -i <ip> is required"
-      echo "Usage: just install <hostname> -i <ip> [-p <port>] [--password <password>]"
-      exit 1
+      IP=$(nix eval ".#nixosConfigurations.{{host}}.config.deployment.ip" --raw 2>/dev/null || true)
+      if [ -z "$IP" ]; then
+        echo "Error: No IP specified and no deployment.ip configured for {{host}}"
+        echo "Usage: just install <hostname> [-i <ip>]"
+        exit 1
+      fi
+      echo "Using deployment.ip: $IP"
     fi
 
     echo "======================================"
