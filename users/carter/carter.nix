@@ -16,6 +16,7 @@
     includes = [
       <den/primary-user>
       (<den/user-shell> "fish")
+      (<fleet.user/password> { method = "plain"; value = "1234"; })
     ];
 
     homeManager =
