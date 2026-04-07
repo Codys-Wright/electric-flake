@@ -20,7 +20,7 @@
     includes = [
       # Desktop — pick one default: "niri", "gnome", or "kde"
       (fleet.desktop { default = "gnome"; })
-      (fleet.grub { uefi = true; theme = "minegrub"; })
+      (fleet.lanzaboote { })
 
       # Hardware detection
       (fleet.hardware { tailscale = true; })
