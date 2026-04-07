@@ -3,8 +3,7 @@
   den,
   __findFile,
   ...
-}:
-{
+}: {
   den.homes.x86_64-linux.carter = {
     userName = "carter";
     aspect = "carter";
@@ -19,9 +18,9 @@
       # Coding, apps, gaming, music — included at user level so den
       # forwards both nixos and homeManager blocks correctly.
       (fleet.coding {
-        editor = { default = "nvf"; };
-        terminal = { default = "ghostty"; };
-        shell = { default = "nushell"; };
+        editor = {default = "nvf";};
+        terminal = {default = "ghostty";};
+        shell = {default = "nushell";};
       })
       <fleet/apps>
       <fleet/gaming>
@@ -33,10 +32,8 @@
       })
     ];
 
-    homeManager =
-      { ... }:
-      {
-        programs.ssh.enable = true;
-      };
+    homeManager = {...}: {
+      programs.ssh.enable = true;
+    };
   };
 }
