@@ -52,7 +52,8 @@
       # System
       <fleet/kernel>
       <fleet.system/avahi>
-      <fleet.system/virtualization>
+      # TODO: virtualization has a qemu.package duplication issue with den — fix upstream
+      # <fleet.system/virtualization>
 
       # Disk
       (<fleet.system/disk> {
