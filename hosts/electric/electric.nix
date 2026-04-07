@@ -18,7 +18,6 @@
     provides.to-users.includes = [ <fleet.desktop/home> ];
 
     includes = [
-      den.aspects.hm-backup
       # Desktop — pick one default: "niri", "gnome", or "kde"
       (fleet.desktop { default = "gnome"; })
       (fleet.grub { uefi = true; theme = "minegrub"; })
