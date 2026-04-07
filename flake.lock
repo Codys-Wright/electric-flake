@@ -248,11 +248,11 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1775525473,
-        "narHash": "sha256-OxoHxrg7Wtj9FaAd1oOkrQzzGe1CHf4T519+2ItK58c=",
+        "lastModified": 1775529157,
+        "narHash": "sha256-/W7/wUVsFVuCmzZzmOJL66DDBUPl2mne4SKSvZOdjGU=",
         "owner": "Codys-Wright",
         "repo": "nix-config",
-        "rev": "908feec6875951320e76f755c2c4d4a03b381117",
+        "rev": "90739101e71174cf1814125123d84dfc1a4ea7cf",
         "type": "github"
       },
       "original": {
