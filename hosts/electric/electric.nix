@@ -50,6 +50,9 @@
 
       # Enforce declarative passwords from config (don't allow passwd to override)
       users.mutableUsers = false;
+
+      # Move existing files out of the way instead of failing on conflict
+      home-manager.backupFileExtension = "bak";
     };
   };
 }
