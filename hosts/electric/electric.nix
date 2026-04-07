@@ -70,6 +70,9 @@
         sortKey = "z_windows";
       };
 
+      # Don't wait 2 minutes for user sessions to stop on shutdown
+      systemd.extraConfig = "DefaultTimeoutStopSec=15s";
+
       # Enforce declarative passwords from config (don't allow passwd to override)
       users.mutableUsers = false;
 
