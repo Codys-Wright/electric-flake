@@ -51,6 +51,9 @@
     nixos = { ... }: {
       time.timeZone = "America/Los_Angeles";
       boot.loader.grub.configurationLimit = 15;
+
+      # Enforce declarative passwords from config (don't allow passwd to override)
+      users.mutableUsers = false;
     };
   };
 }
