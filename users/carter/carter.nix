@@ -15,6 +15,7 @@
 
     includes = [
       <den/primary-user>
+      <fleet/apps>
       <fleet.music/production>
       (<fleet.user/password> {
         method = "hashed";
