@@ -28,6 +28,9 @@
       # Hardware detection
       (fleet.hardware { })
 
+      # Deployment
+      (fleet.deploy { ip = "192.168.0.61"; })
+
       # Fonts
       <fleet/fonts>
 
