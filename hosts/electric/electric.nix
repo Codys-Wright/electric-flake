@@ -27,6 +27,9 @@
       # Deployment
       (fleet.deploy { ip = "192.168.0.61"; })
 
+      # Theming
+      <fleet/stylix>
+
       # Fonts
       <fleet/fonts>
 
