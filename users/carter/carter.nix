@@ -24,6 +24,7 @@
       })
       <fleet/apps>
       <fleet/gaming>
+      (fleet.git-identity { name = "Carter"; email = "carter@electric"; })
       <fleet.music/production>
       den.aspects.carter-misc
       (<fleet.user/password> {
