@@ -15,7 +15,10 @@
 
   den.aspects.electric = {
     # Forward desktop homeManager blocks (niri config, GTK themes, etc.) to users.
-    provides.to-users.includes = [ <fleet.desktop/home> ];
+    provides.to-users.includes = [
+      <fleet.desktop/home>
+      <fleet.music._.production/reaper>
+    ];
 
     includes = [
       # Desktop — pick one default: "niri", "gnome", or "kde"
