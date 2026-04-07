@@ -1,4 +1,4 @@
-{ __findFile, den, ... }:
+{ __findFile, den, inputs, ... }:
 {
   # Timestamp-based backup for home-manager file conflicts
   den.aspects.hm-backup = {
@@ -15,9 +15,22 @@
       };
   };
 
+  # Import spicetify HM module once (avoids double-declaration from den context duplication)
+  den.aspects.spicetify-hm-module = {
+    description = "Spicetify home-manager module import";
+    os =
+      { ... }:
+      {
+        home-manager.sharedModules = [
+          inputs.cody-flake.inputs.spicetify-nix.homeManagerModules.default
+        ];
+      };
+  };
+
   den.default = {
     includes = [
       den.aspects.hm-backup
+      den.aspects.spicetify-hm-module
       <den/define-user>
       den._.inputs'
       den._.self'
