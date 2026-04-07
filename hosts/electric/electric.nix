@@ -80,17 +80,17 @@
       fileSystems."/run/media/carter/storage" = {
         device = "/dev/disk/by-uuid/DC92EE3E92EE1CB0";
         fsType = "ntfs-3g";
-        options = [ "rw" "uid=1000" "gid=100" "nofail" ];
+        options = [ "rw" "uid=1000" "gid=100" "nofail" "noauto" "x-systemd.automount" "x-systemd.idle-timeout=0" ];
       };
       fileSystems."/run/media/carter/windows" = {
         device = "/dev/disk/by-uuid/E0F87CCFF87CA606";
         fsType = "ntfs-3g";
-        options = [ "rw" "uid=1000" "gid=100" "nofail" ];
+        options = [ "rw" "uid=1000" "gid=100" "nofail" "noauto" "x-systemd.automount" "x-systemd.idle-timeout=0" ];
       };
       fileSystems."/run/media/carter/games" = {
         device = "/dev/disk/by-uuid/5ECE9AC5CE9A94BD";
         fsType = "ntfs-3g";
-        options = [ "rw" "uid=1000" "gid=100" "nofail" ];
+        options = [ "rw" "uid=1000" "gid=100" "nofail" "noauto" "x-systemd.automount" "x-systemd.idle-timeout=0" ];
       };
 
       # Enforce declarative passwords from config (don't allow passwd to override)
