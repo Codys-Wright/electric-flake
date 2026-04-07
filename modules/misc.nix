@@ -9,7 +9,7 @@
       {
         environment.systemPackages = with pkgs; [
           # Add system-wide packages here
-
+            mari0
 
         ];
       };
