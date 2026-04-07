@@ -77,17 +77,17 @@
       boot.supportedFilesystems = [ "ntfs-3g" ];
 
       # Permanent drive mounts
-      fileSystems."/mnt/storage" = {
+      fileSystems."/run/media/carter/storage" = {
         device = "/dev/disk/by-uuid/DC92EE3E92EE1CB0";
         fsType = "ntfs-3g";
         options = [ "rw" "uid=1000" "gid=100" "nofail" ];
       };
-      fileSystems."/mnt/windows" = {
+      fileSystems."/run/media/carter/windows" = {
         device = "/dev/disk/by-uuid/E0F87CCFF87CA606";
         fsType = "ntfs-3g";
         options = [ "rw" "uid=1000" "gid=100" "nofail" ];
       };
-      fileSystems."/mnt/games" = {
+      fileSystems."/run/media/carter/games" = {
         device = "/dev/disk/by-uuid/5ECE9AC5CE9A94BD";
         fsType = "ntfs-3g";
         options = [ "rw" "uid=1000" "gid=100" "nofail" ];
