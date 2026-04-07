@@ -48,9 +48,27 @@
       })
     ];
 
-    nixos = { ... }: {
+    nixos = { pkgs, ... }: {
       time.timeZone = "America/Los_Angeles";
-      boot.loader.grub.configurationLimit = 15;
+
+      # Enable UEFI shell to find Windows EFI device handle
+      # Boot into it, run: map -c
+      # Then try: HDxxx:\EFI\Microsoft\Boot\Bootmgfw.efi
+      # Once found, set boot.loader.systemd-boot.windows below
+      boot.loader.systemd-boot.edk2-uefi-shell.enable = true;
+
+      # TODO: uncomment once device handle is known from UEFI shell
+      # boot.loader.systemd-boot.windows."Windows" = {
+      #   title = "Windows";
+      #   efiDeviceHandle = "HD0c1";  # Replace with actual handle
+      # };
+
+      # Windows dual-boot entry (Samsung SSD EFI partition)
+      boot.loader.systemd-boot.windows."Windows" = {
+        title = "Windows";
+        efiDeviceHandle = "HD0b65535a2";
+        sortKey = "z_windows";
+      };
 
       # Enforce declarative passwords from config (don't allow passwd to override)
       users.mutableUsers = false;
