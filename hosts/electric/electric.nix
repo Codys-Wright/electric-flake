@@ -2,28 +2,34 @@
   fleet,
   __findFile,
   ...
-}: {
+}:
+{
   den.hosts.x86_64-linux = {
     electric = {
       description = "Carter's desktop system";
-      users.carter = {};
+      users.carter = { };
       aspect = "electric";
     };
   };
 
   den.aspects.electric = {
+    # Forward desktop homeManager blocks (niri config, GTK themes, etc.) to users.
+    provides.to-users.includes = [
+      <fleet.desktop._.environment._.niri/home>
+      <fleet.desktop._.environment._.gnome/home>
+      <fleet/mactahoe>
+    ];
+
     includes = [
+      # Desktop — pick one default: "niri", "gnome", or "kde"
+      (fleet.desktop { default = "gnome"; })
+      (fleet.grub { uefi = true; theme = "minegrub"; })
+
+      # Hardware detection
+      (fleet.hardware { })
+
+      # Fonts
       <fleet/fonts>
-
-      # Desktop — pick one: "niri", "gnome", or "kde"
-      (fleet.desktop {default = "gnome";})
-      (fleet.grub {uefi = true;})
-
-      # Hardware
-      (fleet.hardware {})
-
-      # Apps
-      <fleet/apps>
 
       # Coding
       (fleet.coding {
@@ -32,14 +38,14 @@
         shell = { default = "fish"; };
       })
 
-      # Disk — update device to match the actual disk
-      # (<fleet.system/disk> {
-      #   type = "btrfs-impermanence";
-      #   device = "/dev/nvme0n1";
-      # })
+      # Disk — update device to match actual disk
+      (<fleet.system/disk> {
+        type = "btrfs-impermanence";
+        device = "/dev/nvme0n1";
+      })
     ];
 
-    nixos = {lib, ...}: {
+    nixos = { ... }: {
       time.timeZone = "America/Los_Angeles";
       boot.loader.grub.configurationLimit = 15;
     };
