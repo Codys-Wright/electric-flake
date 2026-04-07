@@ -71,7 +71,7 @@
       };
 
       # Don't wait 2 minutes for user sessions to stop on shutdown
-      systemd.extraConfig = "DefaultTimeoutStopSec=15s";
+      systemd.settings.Manager.DefaultTimeoutStopSec = "15s";
 
       # NTFS support
       boot.supportedFilesystems = [ "ntfs-3g" ];
