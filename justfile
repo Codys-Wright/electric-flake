@@ -103,7 +103,7 @@ install host *args:
 # Deploy to a remote host using deploy-rs
 # Usage: just deploy electric
 # Usage: just deploy electric --no-rollback
-deploy host *args:
+deploy host="electric" *args:
     #!/usr/bin/env bash
     set -e
     cd "{{justfile_directory()}}"
