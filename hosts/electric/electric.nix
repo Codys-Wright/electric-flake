@@ -40,7 +40,21 @@
         shell = { default = "nushell"; };
       })
 
-      # Disk — update device to match actual disk
+      # Gaming
+      <fleet/gaming>
+
+      # Apps
+      <fleet/apps>
+
+      # Music production
+      <fleet.music/production>
+
+      # System
+      <fleet/kernel>
+      <fleet.system/avahi>
+      <fleet.system/virtualization>
+
+      # Disk
       (<fleet.system/disk> {
         type = "btrfs-impermanence";
         device = "/dev/nvme0n1";
