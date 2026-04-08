@@ -22,7 +22,7 @@
       { ... }:
       {
         home-manager.sharedModules = [
-          inputs.cody-flake.inputs.spicetify-nix.homeManagerModules.default
+          inputs.fleet.inputs.spicetify-nix.homeManagerModules.default
         ];
       };
   };

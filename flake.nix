@@ -14,16 +14,16 @@
     };
 
   inputs = {
-    cody-flake = {
-      url = "github:Codys-Wright/nix-config";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     den.url = "github:vic/den";
     deploy-rs.url = "github:serokell/deploy-rs";
     flake-file.url = "github:vic/flake-file";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs-lib";
+    };
+    fleet = {
+      url = "github:Codys-Wright/nix-config";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
       url = "github:nix-community/home-manager";

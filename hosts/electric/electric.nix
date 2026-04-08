@@ -18,6 +18,8 @@
     provides.to-users.includes = [ <fleet.desktop/home> ];
 
     includes = [
+      <fleet/unfree>
+
       # Desktop — pick one default: "niri", "gnome", or "kde"
       (fleet.desktop { default = "gnome"; })
       (fleet.lanzaboote { })

@@ -11,9 +11,9 @@
   flake-file.inputs.import-tree.url = lib.mkDefault "github:vic/import-tree";
   flake-file.inputs.systems.url = lib.mkDefault "github:nix-systems/default";
 
-  # Cody's flake — provides the fleet namespace (aspects as batteries)
-  flake-file.inputs.cody-flake.url = lib.mkDefault "github:Codys-Wright/nix-config";
-  flake-file.inputs.cody-flake.inputs.nixpkgs.follows = "nixpkgs";
+  # Fleet flake — provides the fleet namespace (aspects as batteries)
+  flake-file.inputs.fleet.url = lib.mkDefault "github:Codys-Wright/nix-config";
+  flake-file.inputs.fleet.inputs.nixpkgs.follows = "nixpkgs";
 
   flake-file = {
     description = "Electric — Carter's NixOS configuration";
