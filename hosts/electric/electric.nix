@@ -28,7 +28,7 @@
       (fleet.hardware { tailscale = true; })
 
       # Deployment
-      (fleet.deploy { ip = "192.168.0.61"; })
+      (fleet.deploy { ip = "100.65.190.11"; })
 
       # Theming
       <fleet/stylix>
