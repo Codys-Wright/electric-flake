@@ -1439,11 +1439,11 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1775628977,
-        "narHash": "sha256-LhEqwG8Bh3i/7gyWKlnlcUS17A1R0tCMF3LZGAuugwA=",
+        "lastModified": 1775629130,
+        "narHash": "sha256-YyUUoR/tBQ2tf6hU4qUTjhR9cClpzciJzzXO1B0dGQM=",
         "owner": "Codys-Wright",
         "repo": "nix-config",
-        "rev": "f19c62f873894577239ce012fa4fc6d912f23390",
+        "rev": "315cc625caccc5c9437345a8065093338bd93c29",
         "type": "github"
       },
       "original": {
@@ -1478,11 +1478,11 @@
         "wrappers": "wrappers"
       },
       "locked": {
-        "lastModified": 1775628108,
-        "narHash": "sha256-PCxD9aSXxKUIadghin5hB1FfZRO/cRPgG3HbfZTTcsQ=",
+        "lastModified": 1775629036,
+        "narHash": "sha256-c3nbXscBIX+6V+Fqq5wTUQRv1YPwUP+OZRHUG+DG5yk=",
         "owner": "FastTrackStudios",
         "repo": "fts-reaper-flake",
-        "rev": "9968cd7e9ebc7e7521caa912f69c63638283a043",
+        "rev": "05d794d33c7ec8df0490727b53daac90193479f4",
         "type": "github"
       },
       "original": {
