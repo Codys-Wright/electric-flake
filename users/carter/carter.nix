@@ -27,6 +27,8 @@
       (fleet.git-identity { name = "electricsss"; email = "electricsss@users.noreply.github.com"; })
       <fleet.music/production>
       <fleet/utils>
+      (<fleet.apps/default-browser> "brave")
+      (<fleet.apps/default-file-manager> "nautilus")
       den.aspects.carter-misc
       (<fleet.user/password> {
         method = "hashed";
