@@ -14,6 +14,7 @@
             p7zip-rar
             carla
             raysession
+            davinci-resolve
 
 
 
