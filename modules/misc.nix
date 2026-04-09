@@ -12,6 +12,7 @@
             mari0
             qjackctl
             p7zip-rar
+            carla
 
 
 
