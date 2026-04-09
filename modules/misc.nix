@@ -13,6 +13,7 @@
             qjackctl
             p7zip-rar
             carla
+            raysession
 
 
 
