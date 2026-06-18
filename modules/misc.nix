@@ -15,6 +15,7 @@
             carla
             raysession
             davinci-resolve
+            dexed
 
 
 
